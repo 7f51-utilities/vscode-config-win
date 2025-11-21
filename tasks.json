@@ -1,0 +1,157 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "dbName",
+            "type": "promptString",
+            "description": "Enter the database name for CRUD user permissions",
+            "default": "exampledb"
+        }
+    ],
+    "tasks": [
+        {
+            "label": "echo",
+            "type": "shell",
+            "command": "echo Hello"
+        },
+        {
+            "label": "Add Delay",
+            "hide": true,
+            "type": "shell",
+            "command": "powershell.exe -NoProfile -NonInteractive -Command \"Start-Sleep -Seconds 5;\" ",
+            "isBackground": true,
+            "group": "none",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "new",
+                "showReuseMessage": false,
+                "close": true
+            }
+        },
+        {
+            "label": "Launch Herd",
+            "group": "none",
+            "type": "shell",
+            "command": "powershell.exe -NoProfile -NonInteractive -Command \"$paths = @('$env:LOCALAPPDATA\\\\Programs\\\\Herd\\\\HerdHelper.exe','$env:ProgramFiles\\\\Herd\\\\HerdHelper.exe','$env:ProgramFiles(x86)\\\\Herd\\\\HerdHelper.exe','$env:USERPROFILE\\\\.config\\\\herd\\\\bin\\\\HerdHelper.exe'); $exe = $paths | Where-Object { Test-Path $_ } | Select-Object -First 1; $startedHelper = $false; $svc = Get-Service -Name 'HerdHelper' -ErrorAction SilentlyContinue; if ($svc) { if ($svc.Status -ne 'Running') { Start-Process powershell -ArgumentList '-NoProfile -Command \"Start-Service -Name ''HerdHelper''\"' -Verb RunAs -WindowStyle Hidden; for ($i=0; $i -lt 10; $i++) { Start-Sleep -Milliseconds 300; $s = Get-Service -Name 'HerdHelper' -ErrorAction SilentlyContinue; if ($s -and $s.Status -eq 'Running') { $startedHelper = $true; break } } } else { $startedHelper = $true } } elseif ($exe) { try { Start-Process -FilePath $exe -WindowStyle Hidden -ErrorAction Stop; $startedHelper = $true } catch { $startedHelper = $false } }; Start-Sleep -Seconds 2; if (-not (Get-Process -Name 'Herd' -ErrorAction SilentlyContinue)) { if (-not $startedHelper) { Start-Process 'Herd.exe' } }\"",
+            "runOptions": {
+                // "runOn": "folderOpen"
+            },
+            "presentation": {
+                "reveal": "silent",
+                "panel": "new",
+                "showReuseMessage": false,
+                "close": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Launch Xampp",
+            "group": "none",
+            "type": "shell",
+            "command": "if ((Get-Content .env | Select-String 'DB_CONNECTION=mysql') -and -not (Get-Process -Name 'xampp-control' -ErrorAction SilentlyContinue)) { Start-Process 'C:\\DevPackage\\xampp\\xampp-control.exe'; Start-Sleep -Seconds 3; Start-Process 'C:\\DevPackage\\xampp\\xampp_start.exe' }",
+            "runOptions": {
+                // "runOn": "folderOpen"
+            },
+            "presentation": {
+                "reveal": "silent",
+                "panel": "new",
+                "showReuseMessage": false,
+                "close": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Start PostgreSQL",
+            "group": "none",
+            "type": "shell",
+            "command": "Start-Process powershell -ArgumentList '-NoProfile -Command \"if ((Get-Service -Name ''postgresql-x64-16'').Status -ne ''Running'') { Start-Service -Name ''postgresql-x64-16'' }\"' -Verb RunAs",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "new",
+                "showReuseMessage": false,
+                "close": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Start SQL Server",
+            "group": "none",
+            "type": "shell",
+            "command": "Start-Process powershell -ArgumentList ' -NoProfile -Command \"if ((Get-Service -Name ''MSSQLSERVER'').Status -ne ''Running'') { Start-Service -Name ''MSSQLSERVER'' }\"' -Verb RunAs",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "new",
+                "showReuseMessage": false,
+                "close": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Open Laravel Log",
+            "type": "shell",
+            "command": "code",
+            "args": [
+                "${workspaceFolder}/storage/logs/laravel.log"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Clear and Open Laravel Log",
+            "hide": true,
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "echo. > storage\\logs\\laravel.log && code storage\\logs\\laravel.log"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Generate MySQL Init User",
+            "type": "shell",
+            "command": "powershell.exe -NoProfile -Command {$d=Join-Path '${workspaceFolder}' 'docker-entrypoint-initdb.d';New-Item -ItemType Directory $d -Force -EA 0|Out-Null;$f=Join-Path $d 'init-mysql.sql';$q=[char]39;$a=[char]64;$db='${input:dbName}';$lines=@();$lines+=[string]::Concat('ALTER USER ',$q,'root',$q,$a,$q,'%',$q,' IDENTIFIED BY ',$q,'db_UniqueP@ssw0rd',$q,';');$lines+=[string]::Concat('GRANT ALL PRIVILEGES ON *.* TO ',$q,'root',$q,$a,$q,'%',$q,' WITH GRANT OPTION;');$lines+='FLUSH PRIVILEGES;';$lines+='';$lines+=[string]::Concat('CREATE USER ',$q,'cruduser',$q,$a,$q,'%',$q,' IDENTIFIED BY ',$q,'crudpass',$q,';');$lines+=[string]::Concat('GRANT SELECT, INSERT, UPDATE, DELETE ON ',$db,'.* TO ',$q,'cruduser',$q,$a,$q,'%',$q,';');$lines+='FLUSH PRIVILEGES;';[IO.File]::WriteAllLines($f,$lines)}",
+            "group": "build",
+            "detail": "Creates init-mysql.sql with root password change and CRUD-only user ('cruduser'@'%'). Prompts for database name. Uses script block {..} syntax to avoid quote stripping, [string]::Concat() for safe string building, and [char] codes for special characters. Reusable across workspaces.",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Generate PostgreSQL Init User",
+            "type": "shell",
+            "command": "powershell.exe -NoProfile -Command {$d=Join-Path '${workspaceFolder}' 'docker-entrypoint-initdb.d';New-Item -ItemType Directory $d -Force -EA 0|Out-Null;$f=Join-Path $d 'init-postgres.sql';$q=[char]39;$db='${input:dbName}';$lines=@();$lines+=[string]::Concat('ALTER USER postgres WITH PASSWORD ',$q,'db_UniqueP@ssw0rd',$q,';');$lines+='';$lines+=[string]::Concat('CREATE USER cruduser WITH PASSWORD ',$q,'crudpass',$q,';');$lines+=[string]::Concat('GRANT CONNECT ON DATABASE ',$db,' TO cruduser;');$lines+=[string]::Concat('GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO cruduser;');$lines+=[string]::Concat('ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO cruduser;');[IO.File]::WriteAllLines($f,$lines)}",
+            "group": "build",
+            "detail": "Creates init-postgres.sql with postgres password change and CRUD-only user ('cruduser'). Prompts for database name. Uses script block {..} syntax to avoid quote stripping, [string]::Concat() for safe string building, and [char] codes for special characters. Reusable across workspaces.",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}

@@ -1,0 +1,123 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	"Comment Banner": {
+		"prefix": "commentBanner",
+		"body": [
+			"",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			"$2 ${2:Description}",
+			"$0",
+		],
+		"description": "Banner comment content template"
+	},
+	"Blade Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "blade",
+		"body": [
+			"{{--",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			"--}}",
+		],
+		"description": "Blade comment banner template"
+	},
+	"HTML Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "html",
+		"body": [
+			"<!--",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			"-->",
+		],
+		"description": "HTML comment banner template"
+	},
+	"PHP Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "php",
+		"body": [
+			"/**",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			" */",
+		],
+		"description": "PHP comment banner template"
+	},
+	"Python Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "python",
+		"body": [
+			"\"\"\"",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			"\"\"\"",
+		],
+		"description": "Python comment banner template"
+	},
+	"SCSS and CSS Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "scss,css",
+		"body": [
+			"/*",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			" */",
+		],
+		"description": "SCSS and CSS comment banner template"
+	},
+	"JSX and React Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "javascriptreact,typescriptreact",
+		"body": [
+			"{/*",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			" */}",
+		],
+		"description": "JSX and React comment banner template"
+	},
+	"Vue Comment Banner": {
+		"prefix": "commentBanner",
+		"scope": "html",
+		"body": [
+			"<p v-if='false'>",
+			"<!--",
+			" * |--------------------------------------------------------------------------",
+			" * | ${1:Title}",
+			" * |--------------------------------------------------------------------------",
+			" * ${2:Description}",
+			"-->",
+			"</p>",
+		],
+		"description": "HTML comment banner template"
+	},
+}

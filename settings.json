@@ -1,0 +1,57 @@
+{
+    "workbench.preferredDarkColorTheme": "Default High Contrast",
+    "window.autoDetectColorScheme": true,
+    "workbench.colorTheme": "Default High Contrast",
+    "workbench.preferredLightColorTheme": "Solarized Light",
+    "editor.fontSize": 16,
+    "editor.stickyScroll.enabled": false,
+    "liveSassCompile.settings.forceBaseDirectory": "",
+    "liveSassCompile.settings.formats": [
+        {
+            "format": "compressed",
+            // "extensionName": ".css",
+            "savePath": "/src/styles/",
+            "savePathReplacementPairs": null
+        }
+    ],
+    "liveSassCompile.settings.autoprefix": [],
+    "liveSassCompile.settings.showOutputWindowOn": "Warning",
+    "liveServer.settings.AdvanceCustomBrowserCmdLine": "",
+    "editor.minimap.renderCharacters": false,
+    "editor.lineHeight": 36,
+    "code-eol.highlightExtraWhitespace": true,
+    "editor.renderWhitespace": "boundary",
+    "terminal.integrated.scrollback": 100000000,
+    "task.allowAutomaticTasks": "on",
+    "editor.formatOnSave": true,
+    "copilot.vision.provider": "OpenAI",
+    "copilot.vision.model": "gpt-4o",
+    "diffEditor.ignoreTrimWhitespace": false,
+    "diffEditor.renderSideBySide": true,
+    "[vue]": {
+        "editor.defaultFormatter": "Vue.volar"
+    },
+    "editor.minimap.enabled": false,
+    "[php]": {
+        "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+    },
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "*.svg": "default"
+    },
+    "files.readonlyInclude": {
+        "**/.cargo/registry/src/**/*.rs": true,
+        "**/.cargo/git/checkouts/**/*.rs": true,
+        "**/lib/rustlib/src/rust/library/**/*.rs": true
+    },
+    "workbench.editor.wrapTabs": true,
+    "git.enableCommitSigning": true,
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "java.showBuildStatusOnStart.enabled": "notification",
+    "hediet.vscode-drawio.resizeImages": null,
+    "php.validate.executablePath": "C:\\Users\\bandi\\.config\\herd\\bin\\php84\\php.exe",
+    "[blade]": {
+        "editor.defaultFormatter": "shufo.vscode-blade-formatter"
+    },
+    "workbench.colorCustomizations": {}
+}

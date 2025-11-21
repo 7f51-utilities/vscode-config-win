@@ -1,0 +1,115 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	"MySQL and phpMyAdmin Docker Compose": {
+		"prefix": "docker mysql",
+		"body": [
+			"",
+			"services:",
+			"  mysql:",
+			"    image: mysql:8.0",
+			"    container_name: mysql_server",
+			"    restart: on-failure",
+			"    environment:",
+			"      MYSQL_ROOT_PASSWORD: rootpassword",
+			"      MYSQL_DATABASE: exampledb",
+			"      MYSQL_USER: exampleuser",
+			"      MYSQL_PASSWORD: examplepass",
+			"    ports:",
+			"      - \"3306:3306\"",
+			"    volumes:",
+			"      - mysql_data:/var/lib/mysql",
+			"      - ./init.sql:/docker-entrypoint-initdb.d/init-mysql.sql",
+			"",
+			"  phpmyadmin:",
+			"    image: phpmyadmin/phpmyadmin",
+			"    container_name: phpmyadmin",
+			"    restart: on-failure",
+			"    environment:",
+			"      PMA_HOST: mysql",
+			"      PMA_PORT: 3306",
+			"      PMA_USER: exampleuser",
+			"      PMA_PASSWORD: examplepass",
+			"    ports:",
+			"      - \"8085:80\"",
+			"    depends_on:",
+			"      - mysql",
+			"",
+			"volumes:",
+			"  mysql_data:"
+		],
+		"description": "Docker Compose snippet for MySQL and phpMyAdmin"
+	},
+	"PostgreSQL and pgAdmin Docker Compose": {
+		"prefix": "docker postgres",
+		"body": [
+			"",
+			"services:",
+			"  postgres:",
+			"    image: postgres:15",
+			"    container_name: postgres_server",
+			"    restart: on-failure",
+			"    environment:",
+			"      POSTGRES_DB: exampledb",
+			"      POSTGRES_USER: exampleuser",
+			"      POSTGRES_PASSWORD: examplepass",
+			"    ports:",
+			"      - \"5432:5432\"",
+			"    volumes:",
+			"      - postgres_data:/var/lib/postgresql/data",
+			"      - ./init-postgres.sql:/docker-entrypoint-initdb.d/init-postgres.sql",
+			"",
+			"  pgadmin:",
+			"    image: dpage/pgadmin4",
+			"    container_name: pgadmin",
+			"    restart: on-failure",
+			"    environment:",
+			"      PGADMIN_DEFAULT_EMAIL: admin@example.com",
+			"      PGADMIN_DEFAULT_PASSWORD: adminpass",
+			"    ports:",
+			"      - \"8086:80\"",
+			"    depends_on:",
+			"      - postgres",
+			"",
+			"volumes:",
+			"  postgres_data:"
+		],
+		"description": "Docker Compose snippet for PostgreSQL and pgAdmin"
+	},
+	"WordPress with MySQL Docker Compose": {
+		"prefix": "docker wordpress",
+		"body": [
+			"",
+			"  wordpress:",
+			"    image: wordpress:6.0-php8.0-apache",
+			"    container_name: wordpress_app",
+			"    restart: on-failure",
+			"    environment:",
+			"      WORDPRESS_DB_HOST: mysql:3306",
+			"      WORDPRESS_DB_NAME: exampledb",
+			"      WORDPRESS_DB_USER: exampleuser",
+			"      WORDPRESS_DB_PASSWORD: examplepass",
+			"    ports:",
+			"      - \"8080:80\"",
+			"    volumes:",
+			"      - ./wordpress:/var/www/html",
+			"    depends_on:",
+			"      - mysql"
+		],
+		"description": "Docker Compose snippet: wordpress service fragment (append to existing compose)"
+	}
+}
